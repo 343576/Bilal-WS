@@ -1,0 +1,91 @@
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.payment-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-soft);
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.payment-card:hover {
+  border-color: rgba(111, 143, 114, 0.4);
+  background: rgba(71, 100, 59, 0.02);
+}
+
+.payment-card input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.payment-logo {
+  min-width: 74px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: white;
+  letter-spacing: 0.3px;
+}
+
+.ideal-logo {
+  background: linear-gradient(135deg, #d6006d, #111111);
+}
+
+.card-logo {
+  background: linear-gradient(135deg, #1a3c8f, #4c7df0);
+}
+
+.paypal-logo {
+  background: linear-gradient(135deg, #003087, #009cde);
+}
+
+.klarna-logo {
+  background: linear-gradient(135deg, #ffb3c7, #ff6b9a);
+  color: #1b1b1b;
+}
+
+.payment-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.payment-text strong {
+  color: var(--white);
+  font-size: 0.98rem;
+}
+
+.payment-text small {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 700px) {
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .order-number-box {
+  margin: 18px 0 22px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(111, 143, 114, 0.1);
+  border: 1px solid rgba(111, 143, 114, 0.25);
+  color: var(--white);
+}
+}

@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afrekenen | SneakerSpot</title>
+
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --bg-soft: #ebe3d6;
+      --surface: #ffffff;
+      --surface-2: #f8f4ed;
+      --line: rgba(32, 28, 22, 0.08);
+      --text: #1f1a16;
+      --muted: #6e6257;
+      --accent: #8a6a4a;
+      --accent-dark: #6f5338;
+      --accent-soft: #d8c1a6;
+      --success: #5e8b63;
+      --danger: #b85c5c;
+      --shadow: 0 14px 35px rgba(40, 30, 20, 0.10);
+      --container: 1200px;
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(138, 106, 74, 0.10), transparent 24%),
+        linear-gradient(to bottom, #f6f1e8, #eee5d7);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--container));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(246, 241, 232, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .page-head {
+      padding: 48px 0 28px;
+    }
+
+    .page-head h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    .page-head p {
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 26px;
+      padding-bottom: 80px;
+    }
+
+    .checkout-box,
+    .summary-box,
+    .success-box,
+    .empty-box {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(32, 28, 22, 0.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .checkout-box {
+      padding: 28px;
+    }
+
+    .checkout-box h2,
+    .summary-box h2,
+    .success-box h2,
+    .empty-box h2 {
+      font-size: 1.5rem;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      margin: 24px 0 14px;
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(32, 28, 22, 0.08);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: 0.25s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(138, 106, 74, 0.10);
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .payment-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      border: 1px solid rgba(32, 28, 22, 0.08);
+      border-radius: 16px;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .payment-card:hover {
+      border-color: rgba(138, 106, 74, 0.25);
+      background: #fffaf4;
+    }
+
+    .payment-card input[type="radio"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .payment-logo {
+      min-width: 74px;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: white;
+      letter-spacing: 0.3px;
+    }
+
+    .ideal-logo {
+      background: linear-gradient(135deg, #d6006d, #111111);
+    }
+
+    .card-logo {
+      background: linear-gradient(135deg, #1a3c8f, #4c7df0);
+    }
+
+    .paypal-logo {
+      background: linear-gradient(135deg, #003087, #009cde);
+    }
+
+    .klarna-logo {
+      background: linear-gradient(135deg, #ffb3c7, #ff6b9a);
+      color: #1b1b1b;
+    }
+
+    .payment-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .payment-text strong {
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+
+    .payment-text small {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .summary-box {
+      padding: 24px;
+      height: fit-content;
+      position: sticky;
+      top: 110px;
+    }
+
+    .summary-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .summary-item {
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(32, 28, 22, 0.08);
+    }
+
+    .summary-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .summary-item-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .summary-item-name {
+      font-weight: 700;
+    }
+
+    .summary-item-meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 0;
+      color: var(--muted);
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(32, 28, 22, 0.08);
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      width: 100%;
+      margin-top: 26px;
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 10px 24px rgba(138, 106, 74, 0.20);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: rgba(32, 28, 22, 0.08);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(138, 106, 74, 0.06);
+    }
+
+    .error-message {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(184, 92, 92, 0.08);
+      border: 1px solid rgba(184, 92, 92, 0.16);
+      color: #a95b5b;
+      display: none;
+    }
+
+    .success-box,
+    .empty-box {
+      padding: 34px 28px;
+      display: none;
+    }
+
+    .success-mark {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(94, 139, 99, 0.12);
+      border: 1px solid rgba(94, 139, 99, 0.18);
+      color: var(--success);
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+
+    .success-label {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(94, 139, 99, 0.10);
+      border: 1px solid rgba(94, 139, 99, 0.14);
+      color: var(--success);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .success-intro,
+    .empty-box p {
+      color: var(--muted);
+      margin-bottom: 24px;
+      max-width: 760px;
+    }
+
+    .success-top-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .success-info-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid rgba(32, 28, 22, 0.08);
+    }
+
+    .success-info-label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+
+    .success-info-card strong {
+      color: var(--text);
+      font-size: 1.02rem;
+    }
+
+    .success-summary {
+      margin-top: 8px;
+      padding: 22px;
+      border-radius: 18px;
+      background: var(--surface-2);
+      border: 1px solid rgba(32, 28, 22, 0.08);
+    }
+
+    .success-summary h3 {
+      margin-bottom: 18px;
+      font-size: 1.15rem;
+    }
+
+    .success-order-items {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .success-order-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(32, 28, 22, 0.08);
+    }
+
+    .success-order-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .success-order-name {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .success-order-meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .success-totals {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(32, 28, 22, 0.08);
+    }
+
+    .success-total-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: var(--muted);
+    }
+
+    .success-total-final {
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(32, 28, 22, 0.08);
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(32, 28, 22, 0.08);
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(10px);
+      padding: 28px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 980px) {
+      .checkout-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-box {
+        position: static;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .form-grid,
+      .payment-grid,
+      .success-top-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .success-order-item {
+        flex-direction: column;
+      }
+
+      .nav-inner {
+        flex-direction: column;
+        justify-content: center;
+        padding: 14px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Sneaker<span>Spot</span></a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#producten">Producten</a>
+        <a href="cart.html">Winkelwagen</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <h1>Afrekenen</h1>
+      <p>Vul je gegevens in, controleer je bestelling en plaats je order.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="empty-box" id="emptyBox">
+      <h2>Je winkelwagen is leeg</h2>
+      <p>Voeg eerst producten toe voordat je kunt afrekenen.</p>
+      <a href="index.html#producten" class="btn btn-secondary">Verder winkelen</a>
+    </div>
+
+    <div class="success-box" id="successBox">
+      <div class="success-mark">✓</div>
+      <span class="success-label">Bestelling succesvol geplaatst</span>
+      <h2>Bedankt voor je bestelling</h2>
+      <p class="success-intro">
+        Je bestelling is succesvol ontvangen en wordt nu verwerkt. Hieronder vind je
+        een overzicht van je bestelling.
+      </p>
+
+      <div class="success-top-grid">
+        <div class="success-info-card">
+          <span class="success-info-label">Ordernummer</span>
+          <strong id="generatedOrderNumber">SS-000000</strong>
+        </div>
+
+        <div class="success-info-card">
+          <span class="success-info-label">Klant</span>
+          <strong id="customerFullName">-</strong>
+        </div>
+
+        <div class="success-info-card">
+          <span class="success-info-label">Besteldatum</span>
+          <strong id="orderDate">-</strong>
+        </div>
+
+        <div class="success-info-card">
+          <span class="success-info-label">Betaalmethode</span>
+          <strong id="selectedPaymentMethod">-</strong>
+        </div>
+      </div>
+
+      <div class="success-summary">
+        <h3>Besteloverzicht</h3>
+        <div id="successOrderItems" class="success-order-items"></div>
+
+        <div class="success-totals">
+          <div class="success-total-row">
+            <span>Artikelen</span>
+            <span id="successItemsCount">0</span>
+          </div>
+          <div class="success-total-row">
+            <span>Subtotaal</span>
+            <span id="successSubtotal">€0,00</span>
+          </div>
+          <div class="success-total-row">
+            <span>Verzendkosten</span>
+            <span id="successShipping">€0,00</span>
+          </div>
+          <div class="success-total-row success-total-final">
+            <span>Totaal</span>
+            <span id="successTotal">€0,00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <a href="index.html" class="btn btn-secondary">Terug naar home</a>
+        <a href="index.html#producten" class="btn btn-secondary">Verder shoppen</a>
+      </div>
+    </div>
+
+    <section class="checkout-layout" id="checkoutLayout">
+      <div class="checkout-box">
+        <h2>Jouw gegevens</h2>
+
+        <form id="checkoutForm">
+          <div class="section-title">Persoonlijke gegevens</div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="firstName">Voornaam *</label>
+              <input type="text" id="firstName" />
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Achternaam *</label>
+              <input type="text" id="lastName" />
+            </div>
+
+            <div class="form-group">
+              <label for="email">E-mailadres *</label>
+              <input type="email" id="email" />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Telefoonnummer *</label>
+              <input type="tel" id="phone" />
+            </div>
+          </div>
+
+          <div class="section-title">Bezorgadres</div>
+
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="address">Straat + huisnummer *</label>
+              <input type="text" id="address" />
+            </div>
+
+            <div class="form-group">
+              <label for="postalCode">Postcode *</label>
+              <input type="text" id="postalCode" />
+            </div>
+
+            <div class="form-group">
+              <label for="city">Plaats *</label>
+              <input type="text" id="city" />
+            </div>
+
+            <div class="form-group full">
+              <label for="country">Land *</label>
+              <select id="country">
+                <option value="Nederland">Nederland</option>
+                <option value="België">België</option>
+                <option value="Duitsland">Duitsland</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="section-title">Betaalmethode</div>
+
+          <div class="payment-grid">
+            <label class="payment-card">
+              <input type="radio" name="paymentMethod" value="iDEAL" checked />
+              <span class="payment-logo ideal-logo">iDEAL</span>
+              <span class="payment-text">
+                <strong>iDEAL</strong>
+                <small>Veilig betalen via je bank</small>
+              </span>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="paymentMethod" value="Creditcard" />
+              <span class="payment-logo card-logo">VISA</span>
+              <span class="payment-text">
+                <strong>Creditcard</strong>
+                <small>Visa / Mastercard</small>
+              </span>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="paymentMethod" value="PayPal" />
+              <span class="payment-logo paypal-logo">PayPal</span>
+              <span class="payment-text">
+                <strong>PayPal</strong>
+                <small>Snel en vertrouwd online betalen</small>
+              </span>
+            </label>
+
+            <label class="payment-card">
+              <input type="radio" name="paymentMethod" value="Achteraf betalen" />
+              <span class="payment-logo klarna-logo">Klarna</span>
+              <span class="payment-text">
+                <strong>Achteraf betalen</strong>
+                <small>Betaal later via Klarna</small>
+              </span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Bestelling plaatsen</button>
+
+          <div class="error-message" id="errorMessage">
+            Vul alle verplichte velden correct in.
+          </div>
+        </form>
+      </div>
+
+      <aside class="summary-box">
+        <h2>Besteloverzicht</h2>
+
+        <div class="summary-list" id="summaryList"></div>
+
+        <div class="summary-row">
+          <span>Artikelen</span>
+          <span id="summaryItems">0</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Subtotaal</span>
+          <span id="summarySubtotal">€0,00</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Verzendkosten</span>
+          <span id="summaryShipping">€0,00</span>
+        </div>
+
+        <div class="summary-total">
+          <span>Totaal</span>
+          <span id="summaryTotal">€0,00</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; 2025 SneakerSpot. Alle rechten voorbehouden.</p>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      { id: "urban-runner-black", name: "Urban Runner Black", category: "Sneaker", price: 99.99 },
+      { id: "street-classic-white", name: "Street Classic White", category: "Sneaker", price: 109.99 },
+      { id: "elite-comfort-grey", name: "Elite Comfort Grey", category: "Premium", price: 119.99 },
+      { id: "motion-flex-green", name: "Motion Flex Green", category: "Sport", price: 89.99 },
+      { id: "retro-vibe-low", name: "Retro Vibe Low", category: "Sneaker", price: 94.99 },
+      { id: "daily-comfort-beige", name: "Daily Comfort Beige", category: "Casual", price: 84.99 },
+      { id: "luxury-step-brown", name: "Luxury Step Brown", category: "Premium", price: 129.99 },
+      { id: "bilal-signature-one", name: "Bilal Signature One", category: "Nieuw", price: 139.99 }
+    ];
+
+    const summaryList = document.getElementById("summaryList");
+    const summaryItems = document.getElementById("summaryItems");
+    const summarySubtotal = document.getElementById("summarySubtotal");
+    const summaryShipping = document.getElementById("summaryShipping");
+    const summaryTotal = document.getElementById("summaryTotal");
+    const checkoutForm = document.getElementById("checkoutForm");
+    const errorMessage = document.getElementById("errorMessage");
+    const emptyBox = document.getElementById("emptyBox");
+    const successBox = document.getElementById("successBox");
+    const checkoutLayout = document.getElementById("checkoutLayout");
+
+    function formatPrice(price) {
+      return "€" + price.toFixed(2).replace(".", ",");
+    }
+
+    function getCart() {
+      return JSON.parse(localStorage.getItem("cart")) || [];
+    }
+
+    function getCartWithQuantities() {
+      const rawCart = getCart();
+      const counts = {};
+
+      rawCart.forEach(id => {
+        counts[id] = (counts[id] || 0) + 1;
+      });
+
+      return Object.entries(counts)
+        .map(([id, quantity]) => {
+          const product = products.find(p => p.id === id);
+          return product ? { ...product, quantity } : null;
+        })
+        .filter(Boolean);
+    }
+
+    function renderCheckout() {
+      const cartItems = getCartWithQuantities();
+
+      if (cartItems.length === 0) {
+        checkoutLayout.style.display = "none";
+        emptyBox.style.display = "block";
+        return;
+      }
+
+      checkoutLayout.style.display = "grid";
+      emptyBox.style.display = "none";
+
+      summaryList.innerHTML = "";
+
+      let totalItems = 0;
+      let subtotal = 0;
+
+      cartItems.forEach(item => {
+        const lineTotal = item.price * item.quantity;
+        totalItems += item.quantity;
+        subtotal += lineTotal;
+
+        const div = document.createElement("div");
+        div.className = "summary-item";
+        div.innerHTML = `
+          <div class="summary-item-top">
+            <span class="summary-item-name">${item.name}</span>
+            <span>${formatPrice(lineTotal)}</span>
+          </div>
+          <div class="summary-item-meta">
+            ${item.category} · Aantal: ${item.quantity}
+          </div>
+        `;
+        summaryList.appendChild(div);
+      });
+
+      const shipping = subtotal >= 80 ? 0 : 4.95;
+      const total = subtotal + shipping;
+
+      summaryItems.textContent = totalItems;
+      summarySubtotal.textContent = formatPrice(subtotal);
+      summaryShipping.textContent = shipping === 0 ? "Gratis" : formatPrice(shipping);
+      summaryTotal.textContent = formatPrice(total);
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function generateOrderNumber() {
+      const now = new Date();
+      const year = now.getFullYear().toString().slice(-2);
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      const random = Math.floor(1000 + Math.random() * 9000);
+      return `SS-${year}${month}${day}-${random}`;
+    }
+
+    function formatOrderDate() {
+      const now = new Date();
+      return now.toLocaleDateString("nl-NL", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function getSelectedPaymentMethod() {
+      const selected = document.querySelector('input[name="paymentMethod"]:checked');
+      return selected ? selected.value : "-";
+    }
+
+    function buildSuccessSummary(cartItems) {
+      const successOrderItems = document.getElementById("successOrderItems");
+      const successItemsCount = document.getElementById("successItemsCount");
+      const successSubtotal = document.getElementById("successSubtotal");
+      const successShipping = document.getElementById("successShipping");
+      const successTotal = document.getElementById("successTotal");
+
+      successOrderItems.innerHTML = "";
+
+      let totalItems = 0;
+      let subtotal = 0;
+
+      cartItems.forEach(item => {
+        const lineTotal = item.price * item.quantity;
+        totalItems += item.quantity;
+        subtotal += lineTotal;
+
+        const row = document.createElement("div");
+        row.className = "success-order-item";
+        row.innerHTML = `
+          <div>
+            <div class="success-order-name">${item.name}</div>
+            <div class="success-order-meta">${item.category} · Aantal: ${item.quantity}</div>
+          </div>
+          <div>${formatPrice(lineTotal)}</div>
+        `;
+        successOrderItems.appendChild(row);
+      });
+
+      const shipping = subtotal >= 80 ? 0 : 4.95;
+      const total = subtotal + shipping;
+
+      successItemsCount.textContent = totalItems;
+      successSubtotal.textContent = formatPrice(subtotal);
+      successShipping.textContent = shipping === 0 ? "Gratis" : formatPrice(shipping);
+      successTotal.textContent = formatPrice(total);
+    }
+
+    checkoutForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const address = document.getElementById("address").value.trim();
+      const postalCode = document.getElementById("postalCode").value.trim();
+      const city = document.getElementById("city").value.trim();
+
+      const cart = getCart();
+      const cartItems = getCartWithQuantities();
+
+      if (
+        !firstName ||
+        !lastName ||
+        !email ||
+        !phone ||
+        !address ||
+        !postalCode ||
+        !city ||
+        cart.length === 0 ||
+        !isValidEmail(email)
+      ) {
+        errorMessage.style.display = "block";
+        return;
+      }
+
+      errorMessage.style.display = "none";
+
+      const orderNumber = generateOrderNumber();
+      const fullName = `${firstName} ${lastName}`;
+      const orderDate = formatOrderDate();
+      const paymentMethod = getSelectedPaymentMethod();
+
+      document.getElementById("generatedOrderNumber").textContent = orderNumber;
+      document.getElementById("customerFullName").textContent = fullName;
+      document.getElementById("orderDate").textContent = orderDate;
+      document.getElementById("selectedPaymentMethod").textContent = paymentMethod;
+
+      buildSuccessSummary(cartItems);
+
+      localStorage.removeItem("cart");
+      checkoutLayout.style.display = "none";
+      successBox.style.display = "block";
+    });
+
+    renderCheckout();
+  </script>
+</body>
+</html>

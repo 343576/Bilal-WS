@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product | SneakerSpot</title>
+
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --bg-soft: #ebe3d6;
+      --surface: #ffffff;
+      --surface-2: #f8f4ed;
+      --line: rgba(32, 28, 22, 0.08);
+      --text: #1f1a16;
+      --muted: #6e6257;
+      --accent: #8a6a4a;
+      --accent-dark: #6f5338;
+      --accent-soft: #d8c1a6;
+      --success: #5e8b63;
+      --shadow: 0 14px 35px rgba(40, 30, 20, 0.10);
+      --container: 1200px;
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(138, 106, 74, 0.10), transparent 24%),
+        linear-gradient(to bottom, #f6f1e8, #eee5d7);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(100% - 40px, var(--container));
+      margin: 0 auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(246, 241, 232, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 700;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .cart-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      box-shadow: 0 8px 20px rgba(30, 24, 18, 0.05);
+    }
+
+    .cart-count {
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--accent-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .breadcrumb {
+      padding: 28px 0 10px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--accent);
+    }
+
+    .product-page {
+      padding: 18px 0 36px;
+    }
+
+    .product-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .product-gallery,
+    .product-box,
+    .info-strip,
+    .related-section {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(32, 28, 22, 0.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .product-gallery {
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .main-image {
+      height: 480px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at top right, rgba(216, 193, 166, 0.55), transparent 35%),
+        linear-gradient(135deg, #f0e6d8, #e3d4c0);
+      border: 1px solid rgba(32, 28, 22, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 1rem;
+      text-align: center;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .thumb-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .thumb {
+      height: 90px;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at top right, rgba(216, 193, 166, 0.40), transparent 35%),
+        linear-gradient(135deg, #f4ece0, #e8dbc9);
+      border: 1px solid rgba(32, 28, 22, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .product-box {
+      padding: 28px;
+    }
+
+    .product-badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(138, 106, 74, 0.10);
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .product-box h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .product-subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stock-badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(94, 139, 99, 0.10);
+      color: var(--success);
+      border: 1px solid rgba(94, 139, 99, 0.12);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .product-description {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .meta-card {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid rgba(32, 28, 22, 0.08);
+    }
+
+    .meta-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+
+    .meta-card strong {
+      color: var(--text);
+      font-size: 0.98rem;
+    }
+
+    .selectors {
+      display: grid;
+      grid-template-columns: 1fr 170px;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .selector-box label {
+      display: block;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .selector-box select {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(32, 28, 22, 0.08);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+    }
+
+    .selector-box select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(138, 106, 74, 0.10);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      box-shadow: 0 10px 24px rgba(138, 106, 74, 0.20);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: rgba(32, 28, 22, 0.08);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(138, 106, 74, 0.06);
+    }
+
+    .info-strip {
+      margin-top: 26px;
+      padding: 22px;
+    }
+
+    .info-strip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .info-item {
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid rgba(32, 28, 22, 0.08);
+    }
+
+    .info-item strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .info-item span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .related-section {
+      margin-top: 30px;
+      padding: 26px;
+    }
+
+    .related-head {
+      margin-bottom: 18px;
+    }
+
+    .related-head h2 {
+      font-size: 1.6rem;
+      margin-bottom: 6px;
+    }
+
+    .related-head p {
+      color: var(--muted);
+    }
+
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .related-card {
+      background: var(--surface);
+      border: 1px solid rgba(32, 28, 22, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: 0.25s ease;
+    }
+
+    .related-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(138, 106, 74, 0.20);
+    }
+
+    .related-image {
+      height: 180px;
+      background:
+        radial-gradient(circle at top right, rgba(216, 193, 166, 0.55), transparent 35%),
+        linear-gradient(135deg, #f0e6d8, #e3d4c0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .related-info {
+      padding: 14px;
+    }
+
+    .related-category {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(138, 106, 74, 0.10);
+      color: var(--accent-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .related-info h4 {
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
+    .related-price {
+      font-weight: 800;
+    }
+
+    .not-found {
+      margin: 40px 0 80px;
+      padding: 40px 28px;
+      text-align: center;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(32, 28, 22, 0.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .not-found h2 {
+      margin-bottom: 10px;
+      font-size: 1.8rem;
+    }
+
+    .not-found p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(32, 28, 22, 0.08);
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(10px);
+      padding: 28px 0;
+      margin-top: 40px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 980px) {
+      .product-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .related-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .nav-inner {
+        flex-direction: column;
+        justify-content: center;
+        padding: 14px 0;
+      }
+
+      .thumb-grid,
+      .meta-grid,
+      .selectors,
+      .info-strip-grid,
+      .related-grid,
+      .action-row {
+        grid-template-columns: 1fr;
+      }
+
+      .main-image {
+        height: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo">Sneaker<span>Spot</span></a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#producten">Producten</a>
+        <a href="cart.html" class="cart-link">
+          <span>🛒 Winkelwagen</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container breadcrumb">
+    <a href="index.html">Home</a> / <a href="index.html#producten">Producten</a> / <span id="breadcrumbName">Product</span>
+  </div>
+
+  <main class="container" id="pageContent"></main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; 2025 SneakerSpot. Alle rechten voorbehouden.</p>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      {
+        id: "urban-runner-black",
+        name: "Urban Runner Black",
+        category: "Sneaker",
+        price: 99.99,
+        description: "Minimalistische sneaker met premium comfort voor dagelijks gebruik.",
+        longDescription: "De Urban Runner Black combineert een moderne urban uitstraling met dagelijks comfort. Ideaal voor wie een strakke, veelzijdige sneaker zoekt die zowel casual als stijlvol gedragen kan worden.",
+        material: "Premium synthetisch leer",
+        fit: "Normale pasvorm",
+        colors: ["Zwart", "Antraciet", "Wit"],
+        sizes: ["40", "41", "42", "43", "44", "45"]
+      },
+      {
+        id: "street-classic-white",
+        name: "Street Classic White",
+        category: "Sneaker",
+        price: 109.99,
+        description: "Tijdloos model met moderne afwerking en frisse uitstraling.",
+        longDescription: "De Street Classic White is een tijdloos model dat past bij elke outfit. De frisse witte basis en subtiele afwerking maken deze sneaker perfect voor dagelijks gebruik.",
+        material: "Lichtgewicht imitatieleer",
+        fit: "Normale pasvorm",
+        colors: ["Wit", "Off-white"],
+        sizes: ["39", "40", "41", "42", "43", "44"]
+      },
+      {
+        id: "elite-comfort-grey",
+        name: "Elite Comfort Grey",
+        category: "Premium",
+        price: 119.99,
+        description: "Luxe afwerking en extra zachte binnenzool voor langdurig comfort.",
+        longDescription: "De Elite Comfort Grey is ontworpen voor premium draagcomfort. Dankzij de zachte binnenzool en luxe afwerking is dit een perfecte keuze voor lange dagen.",
+        material: "Premium mesh en suede-look",
+        fit: "Comfort fit",
+        colors: ["Grijs", "Lichtgrijs"],
+        sizes: ["40", "41", "42", "43", "44", "45"]
+      },
+      {
+        id: "motion-flex-green",
+        name: "Motion Flex Green",
+        category: "Sport",
+        price: 89.99,
+        description: "Lichtgewicht sportschoen met flexibele zool en sterke grip.",
+        longDescription: "De Motion Flex Green is een sportieve schoen met een flexibele zool en dynamische ondersteuning. Perfect voor een actieve lifestyle met een moderne look.",
+        material: "Ademende sportstof",
+        fit: "Sportieve pasvorm",
+        colors: ["Groen", "Donkergroen", "Zwart"],
+        sizes: ["40", "41", "42", "43", "44"]
+      },
+      {
+        id: "retro-vibe-low",
+        name: "Retro Vibe Low",
+        category: "Sneaker",
+        price: 94.99,
+        description: "Retro look met eigentijdse details en zachte pasvorm.",
+        longDescription: "De Retro Vibe Low geeft je outfit een vintage touch, maar met hedendaags comfort. De schoen is licht, stijlvol en makkelijk te combineren.",
+        material: "Suede-look met rubber zool",
+        fit: "Normale pasvorm",
+        colors: ["Beige", "Bruin", "Crème"],
+        sizes: ["39", "40", "41", "42", "43", "44"]
+      },
+      {
+        id: "daily-comfort-beige",
+        name: "Daily Comfort Beige",
+        category: "Casual",
+        price: 84.99,
+        description: "Comfortabele casual schoen voor werk, stad en dagelijks lopen.",
+        longDescription: "De Daily Comfort Beige is een allround casual model dat rust, stijl en comfort samenbrengt. Perfect voor dagelijks gebruik en een minimalistische look.",
+        material: "Zacht textiel en kunstleer",
+        fit: "Comfort fit",
+        colors: ["Beige", "Zand", "Taupe"],
+        sizes: ["40", "41", "42", "43", "44", "45"]
+      },
+      {
+        id: "luxury-step-brown",
+        name: "Luxury Step Brown",
+        category: "Premium",
+        price: 129.99,
+        description: "Elegant design met hoogwaardige materialen en luxe uitstraling.",
+        longDescription: "De Luxury Step Brown biedt een luxe uitstraling met elegante details. Een premium model voor wie houdt van een verfijnde en warme stijl.",
+        material: "Premium leather-look",
+        fit: "Normale pasvorm",
+        colors: ["Bruin", "Cognac", "Donkerbruin"],
+        sizes: ["40", "41", "42", "43", "44", "45"]
+      },
+      {
+        id: "bilal-signature-one",
+        name: "Bilal Signature One",
+        category: "Nieuw",
+        price: 139.99,
+        description: "Exclusive model uit de nieuwste SneakerSpot collectie.",
+        longDescription: "De Bilal Signature One is een opvallend premium model uit de nieuwste collectie. Gemaakt voor wie stijl, exclusiviteit en comfort wil combineren.",
+        material: "Premium mix materials",
+        fit: "Regular fit",
+        colors: ["Crème", "Zwart", "Beige"],
+        sizes: ["40", "41", "42", "43", "44", "45"]
+      }
+    ];
+
+    function formatPrice(price) {
+      return "€" + price.toFixed(2).replace(".", ",");
+    }
+
+    function getCart() {
+      return JSON.parse(localStorage.getItem("cart")) || [];
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+    }
+
+    function updateCartCount() {
+      const cart = getCart();
+      document.getElementById("cartCount").textContent = cart.length;
+    }
+
+    function addToCart(productId) {
+      const cart = getCart();
+      cart.push(productId);
+      saveCart(cart);
+      alert("Product toegevoegd aan winkelwagen.");
+    }
+
+    function getProductFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id");
+      return products.find(product => product.id === id);
+    }
+
+    function getRelatedProducts(currentId, category) {
+      return products
+        .filter(product => product.id !== currentId)
+        .sort((a, b) => {
+          if (a.category === category && b.category !== category) return -1;
+          if (a.category !== category && b.category === category) return 1;
+          return 0;
+        })
+        .slice(0, 4);
+    }
+
+    function renderProductPage() {
+      updateCartCount();
+
+      const pageContent = document.getElementById("pageContent");
+      const breadcrumbName = document.getElementById("breadcrumbName");
+      const product = getProductFromUrl();
+
+      if (!product) {
+        pageContent.innerHTML = `
+          <section class="not-found">
+            <h2>Product niet gevonden</h2>
+            <p>De link is niet correct of dit product bestaat niet meer.</p>
+            <a href="index.html#producten" class="btn btn-primary">Terug naar producten</a>
+          </section>
+        `;
+        return;
+      }
+
+      breadcrumbName.textContent = product.name;
+
+      const relatedProducts = getRelatedProducts(product.id, product.category);
+
+      pageContent.innerHTML = `
+        <section class="product-page">
+          <div class="product-layout">
+            <div class="product-gallery">
+              <div class="main-image">Afbeelding ${product.name}</div>
+
+              <div class="thumb-grid">
+                <div class="thumb">Voorkant</div>
+                <div class="thumb">Zijkant</div>
+                <div class="thumb">Detail</div>
+                <div class="thumb">Lifestyle</div>
+              </div>
+            </div>
+
+            <div class="product-box">
+              <span class="product-badge">${product.category}</span>
+              <h1>${product.name}</h1>
+              <p class="product-subtitle">${product.description}</p>
+
+              <div class="product-price-row">
+                <span class="price">${formatPrice(product.price)}</span>
+                <span class="stock-badge">Op voorraad</span>
+              </div>
+
+              <p class="product-description">${product.longDescription}</p>
+
+              <div class="meta-grid">
+                <div class="meta-card">
+                  <span>Materiaal</span>
+                  <strong>${product.material}</strong>
+                </div>
+
+                <div class="meta-card">
+                  <span>Pasvorm</span>
+                  <strong>${product.fit}</strong>
+                </div>
+
+                <div class="meta-card">
+                  <span>Gratis verzending</span>
+                  <strong>Vanaf €80</strong>
+                </div>
+
+                <div class="meta-card">
+                  <span>Retourtermijn</span>
+                  <strong>14 dagen</strong>
+                </div>
+              </div>
+
+              <div class="selectors">
+                <div class="selector-box">
+                  <label for="colorSelect">Kleur</label>
+                  <select id="colorSelect">
+                    ${product.colors.map(color => `<option value="${color}">${color}</option>`).join("")}
+                  </select>
+                </div>
+
+                <div class="selector-box">
+                  <label for="sizeSelect">Maat</label>
+                  <select id="sizeSelect">
+                    ${product.sizes.map(size => `<option value="${size}">${size}</option>`).join("")}
+                  </select>
+                </div>
+              </div>
+
+              <div class="action-row">
+                <button class="btn btn-primary" onclick="addToCart('${product.id}')">In winkelwagen</button>
+                <a href="cart.html" class="btn btn-secondary">Bekijk winkelwagen</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-strip">
+            <div class="info-strip-grid">
+              <div class="info-item">
+                <strong>Premium afwerking</strong>
+                <span>Geselecteerde materialen en een luxe uitstraling voor dagelijks gebruik.</span>
+              </div>
+
+              <div class="info-item">
+                <strong>Snelle levering</strong>
+                <span>Vandaag besteld betekent in veel gevallen morgen al in huis.</span>
+              </div>
+
+              <div class="info-item">
+                <strong>Makkelijk retourneren</strong>
+                <span>Niet tevreden? Retourneren kan binnen 14 dagen.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="related-section">
+            <div class="related-head">
+              <h2>Misschien vind je dit ook mooi</h2>
+              <p>Ontdek meer modellen uit onze collectie.</p>
+            </div>
+
+            <div class="related-grid">
+              ${relatedProducts.map(item => `
+                <a href="product.html?id=${item.id}" class="related-card">
+                  <div class="related-image">Afbeelding ${item.name}</div>
+                  <div class="related-info">
+                    <span class="related-category">${item.category}</span>
+                    <h4>${item.name}</h4>
+                    <div class="related-price">${formatPrice(item.price)}</div>
+                  </div>
+                </a>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    renderProductPage();
+  </script>
+</body>
+</html>
